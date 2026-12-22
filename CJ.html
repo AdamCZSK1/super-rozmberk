@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfortJet z Allegra | 362 + 8× Honecker + Bfhpvee 295</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cd: {
+                            blue: '#005ca9',
+                            dark: '#00427a',
+                            cyan: '#009fe3',
+                            light: '#e6f4fb',
+                            bg: '#f4f7fa',
+                        },
+                        retro: {
+                            green: '#1e5631',
+                            red: '#9b2226',
+                            cream: '#faf6ee',
+                            border: '#d6c7a9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f4f7fa;
+            color: #1e293b;
+        }
+        .car-node {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .car-node:hover {
+            transform: translateY(-5px);
+        }
+        .car-node.active {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 24px -6px rgba(0, 92, 169, 0.45);
+            outline: 3px solid #009fe3;
+            outline-offset: 2px;
+        }
+        .window-pane {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .windows-open .window-pane.openable {
+            transform: translateY(45%);
+            background-color: rgba(186, 230, 253, 0.35);
+            border-bottom: 2px solid #f59e0b;
+        }
+        .windows-closed .window-pane.openable {
+            transform: translateY(0%);
+            background-color: rgba(254, 215, 170, 0.82);
+        }
+        @keyframes wind-streak {
+            0% { transform: translateX(-20px); opacity: 0; }
+            40% { opacity: 0.7; }
+            100% { transform: translateX(40px); opacity: 0; }
+        }
+        .windows-open .wind-effect {
+            animation: wind-streak 1.1s infinite linear;
+            display: block;
+        }
+        .wind-effect {
+            display: none;
+        }
+        .rail-track {
+            background-image: repeating-linear-gradient(90deg, #475569 0px, #475569 18px, transparent 18px, transparent 34px);
+        }
+        .retro-menu-card {
+            background-color: #faf6ee;
+            border: 2px solid #c9b58e;
+            box-shadow: 0 10px 25px -5px rgba(107, 78, 46, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+            <!-- Brand / Logo -->
+            <a href="#top" class="flex items-center gap-3 self-start md:self-auto group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cd-blue to-cd-cyan flex items-center justify-center text-white font-black text-lg shadow-md group-hover:scale-105 transition">
+                    ČD*
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-black text-cd-blue text-lg sm:text-xl tracking-tight leading-none">ComfortJet z Allegra</span>
+                        <span class="bg-cd-light text-cd-blue border border-cd-cyan/30 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                            362 + 8× Honecker + Bfhpvee
+                        </span>
+                    </div>
+                    <div class="text-[11px] font-medium text-slate-500 mt-0.5">Vlajková loď z toho, co dům a depo daly</div>
+                </div>
+            </a>
+
+            <!-- Smooth Section Links -->
+            <nav class="flex flex-wrap items-center gap-1 sm:gap-2 w-full md:w-auto justify-start md:justify-end">
+                <a href="#razeni" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-cd-light hover:text-cd-blue transition">Řazení</a>
+                <a href="#srovnani" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-cd-light hover:text-cd-blue transition">Srovnání</a>
+                <a href="#jidelak" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:bg-cd-light hover:text-cd-blue transition">Jídelní vůz WR</a>
+                <a href="#rezervace" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-cd-blue text-white hover:bg-cd-dark shadow-sm transition">Rezervace</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. HERO BANNER -->
+    <section id="top" class="bg-gradient-to-br from-cd-dark via-cd-blue to-cd-cyan text-white relative overflow-hidden">
+        <!-- Subtle decorative diagonal stripes -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 28px, #fff 28px, #fff 30px);"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-sky-100 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                    Exkluzivní odpověď na předražené Siemensy • 0 % dotací EU, 100 % charakteru
+                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+                    ComfortJet <span class="text-amber-300">z Allegra</span>
+                </h1>
+                <p class="text-base sm:text-xl text-sky-100 font-medium leading-relaxed mb-8 max-w-3xl">
+                    Ultimátní <strong>254metrový česko-východoněmecký push-pull expres</strong> složený z toho nejlepšího, co v depu zrovna stálo na šturcu.
+                    V čele nezničitelná Škoda 362 (Eso), uprostřed osm poctivých Honeckerů z Bautzenu a na konci moderní Sysel jako kosmická loď z budoucnosti.
+                </p>
+
+                <!-- Key Metric Pills -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+                        <div class="text-[11px] uppercase tracking-wider text-sky-200 font-bold">Délka soupravy</div>
+                        <div class="text-xl sm:text-2xl font-black mt-0.5">~254 m</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+                        <div class="text-[11px] uppercase tracking-wider text-sky-200 font-bold">Prázdná hmotnost</div>
+                        <div class="text-xl sm:text-2xl font-black mt-0.5">~464 t</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+                        <div class="text-[11px] uppercase tracking-wider text-sky-200 font-bold">Výkon (362 Eso)</div>
+                        <div class="text-xl sm:text-2xl font-black mt-0.5">3 060 kW</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-3.5">
+                        <div class="text-[11px] uppercase tracking-wider text-sky-200 font-bold">Míst k sezení</div>
+                        <div class="text-xl sm:text-2xl font-black mt-0.5">~540 míst</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-3.5 col-span-2 sm:col-span-1">
+                        <div class="text-[11px] uppercase tracking-wider text-sky-200 font-bold">Maximální rychlost</div>
+                        <div class="text-xl sm:text-2xl font-black mt-0.5">120–140 km/h</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 w-full flex-grow">
+
+        <!-- 2. INTERACTIVE TRAIN CONSIST -->
+        <section id="razeni" class="scroll-mt-24 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-cd-dark tracking-tight">Řazení soupravy</h2>
+                    <p class="text-sm text-slate-500 mt-1">Klikni na libovolný vůz v soupravě a zjisti jeho výbavu, třídu i typ „klimatizace“.</p>
+                </div>
+
+                <!-- Interactive Climate Control Test Toggle -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-slate-50 border border-slate-200 p-2 rounded-xl">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider px-2 self-center">Otestovat klimatizaci:</span>
+                    <button id="btn-climate-toggle" onclick="toggleWindowsClimate()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition flex items-center justify-center gap-2">
+                        <span id="climate-icon">💨</span>
+                        <span id="climate-label">Otevřít všechna okna (Průvan 100 %)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status pill for climate mode -->
+            <div id="climate-status-bar" class="mb-4 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900 flex items-center gap-2">
+                <span>🌡️</span>
+                <span>Aktuální režim: <strong>Zavřená okna (Sauna režim)</strong> – v kupé je 34 °C, koženka jemně lepí a cestující hledají čtyřhran.</span>
+            </div>
+
+            <!-- Horizontally Scrollable Visual Train Diagram -->
+            <div id="train-diagram-wrapper" class="overflow-x-auto pb-4 windows-closed">
+                <div id="consist-track" class="flex items-end gap-2 min-w-max py-6 px-2 relative"></div>
+                <div class="h-3 rail-track rounded-full min-w-max w-full mt-[-10px]"></div>
+                <div class="flex justify-between text-[11px] font-bold text-slate-400 mt-2 px-1">
+                    <span>◀ Čelo vlaku (Loko 362 Eso)</span>
+                    <span>Posunuj vodorovně pro všech 10 vozidel • Konec vlaku (Sysel 295) ▶</span>
+                </div>
+            </div>
+
+            <!-- Detailed Vehicle Info Card -->
+            <div id="vehicle-detail-card" class="mt-6 bg-cd-bg border border-slate-200 rounded-2xl p-5 sm:p-6"></div>
+        </section>
+
+        <!-- 3. COMPARISON TABLE -->
+        <section id="srovnani" class="scroll-mt-24 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-7 border-b border-slate-200">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-cd-dark tracking-tight">Srovnání s originálem</h2>
+                <p class="text-sm text-slate-500 mt-1">Jak si náš devítivozový zázrak z depa vede proti skutečnému ComfortJetu ČD od konsorcia Siemens / Škoda?</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider font-extrabold text-slate-500">
+                            <th class="py-4 px-5 w-1/4">Parametr</th>
+                            <th class="py-4 px-5 w-[37.5%] text-cd-blue bg-cd-light/60 border-x border-slate-200">
+                                ComfortJet z Allegra<br>
+                                <span class="text-[11px] font-semibold text-slate-500 normal-case">362 + 8× Honecker + Bfhpvee</span>
+                            </th>
+                            <th class="py-4 px-5 w-[37.5%]">
+                                Skutečný ComfortJet ČD<br>
+                                <span class="text-[11px] font-semibold text-slate-400 normal-case">Vectron 384/193 + 9 vozů</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Lokomotiva</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-cd-dark">Škoda 362 (Eso), 3 060 kW</td>
+                            <td class="py-3.5 px-5 text-slate-700">Siemens Vectron (384 / 193), 6 400 kW</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Maximální rychlost (Vmax)</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-amber-700">120–140 km/h (limitováno Honeckery)</td>
+                            <td class="py-3.5 px-5 text-slate-700">230 km/h (připraveno na VRT)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Délka soupravy</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-cd-dark">~254 m (delší = víc vlaku)</td>
+                            <td class="py-3.5 px-5 text-slate-700">~237 m (včetně lokomotivy)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Hmotnost (prázdná)</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-cd-dark">~464 tun (poctivá východoněmecká ocel)</td>
+                            <td class="py-3.5 px-5 text-slate-700">~445 tun</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Měrný výkon (obsazená)</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200">
+                                <span class="font-bold text-amber-700">5,9 kW/t</span>
+                                <span class="block text-xs text-slate-500">Do České Třebové důstojným tempem</span>
+                            </td>
+                            <td class="py-3.5 px-5 text-slate-700">
+                                <span class="font-bold text-emerald-700">12,8 kW/t</span>
+                                <span class="block text-xs text-slate-500">Více než dvojnásobná rezerva</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Tlakotěsnost</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-slate-800">Ne (každý tunel = akustický zážitek)</td>
+                            <td class="py-3.5 px-5 text-slate-700">Ano (tiché průjezdy bez zaléhání uší)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Klimatizace</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-slate-800">Stahovací okna + 1× klimatizovaný Sysel</td>
+                            <td class="py-3.5 px-5 text-slate-700">Plně automatická ve všech vozech</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Toalety</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-semibold text-slate-800">8× gravitační („Nepoužívat ve stanici“) + 1× vakuové</td>
+                            <td class="py-3.5 px-5 text-slate-700">Uzavřené vakuové systémy v celém vlaku</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3.5 px-5 font-bold text-slate-800">Opravitelnost</td>
+                            <td class="py-3.5 px-5 bg-cd-light/25 border-x border-slate-200 font-bold text-emerald-700">Kladivo, kombinačky a vázací drát</td>
+                            <td class="py-3.5 px-5 text-slate-700">Diagnostika, software a aktualizace z Mnichova</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. DINING CAR MENU (WR BAUTZEN) -->
+        <section id="jidelak" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Retro Menu Card -->
+                <div class="lg:col-span-8 retro-menu-card rounded-2xl p-5 sm:p-8 text-stone-800">
+                    <div class="text-center border-b-2 border-double border-retro-border pb-5 mb-6">
+                        <div class="text-xs font-bold uppercase tracking-[0.2em] text-retro-red mb-1">Restaurační vůz č. 3 • WR (ex-WRme Bautzen)</div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Jídelní a nápojový lístek</h2>
+                        <p class="font-serif italic text-sm text-stone-600 mt-1">„Vaříme na propan-butanu s láskou, než se vlak vyškrábe na Vysočinu.“</p>
+                    </div>
+
+                    <div id="menu-items-container" class="space-y-3"></div>
+
+                    <div class="mt-6 pt-4 border-t border-retro-border text-xs text-stone-500 italic flex flex-wrap justify-between gap-2">
+                        <span>* Alergeny a váha masa se určují podle nálady kuchaře a sklonu trati.</span>
+                        <span>Obsluha do kupé pouze se svolením průvodčího.</span>
+                    </div>
+                </div>
+
+                <!-- Order / Bill Calculator -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 sticky top-24">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-cd-dark">Tvůj účet z WR</h3>
+                            <p class="text-xs text-slate-500">Propočítej si útratu na cestu</p>
+                        </div>
+                        <span class="text-2xl">🍺</span>
+                    </div>
+
+                    <div id="cart-items-list" class="space-y-2 text-sm min-h-[100px] max-h-[260px] overflow-y-auto pr-1">
+                        <p class="text-slate-400 italic text-xs">Zatím máš prázdný stůl. Přidej si svíčkovou nebo dvanáctku!</p>
+                    </div>
+
+                    <div class="border-t border-dashed border-slate-300 mt-4 pt-4 space-y-3">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-sm font-bold text-slate-600">Celkem k úhradě:</span>
+                            <span id="cart-total-price" class="text-2xl font-black text-cd-blue">0 Kč</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="clearDiningCart()" class="flex-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                Vymazat účet
+                            </button>
+                            <button onclick="confirmDiningOrder()" class="flex-[2] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-retro-red hover:bg-red-800 text-white shadow-sm transition">
+                                Objednat ke stolu
+                            </button>
+                        </div>
+                        <div id="dining-order-feedback" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold p-3 rounded-xl text-center"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SEAT RESERVATION SIMULATOR -->
+        <section id="rezervace" class="scroll-mt-24 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Form -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-cd-dark tracking-tight">Rychlá rezervace místa</h2>
+                        <p class="text-sm text-slate-500 mt-1">Vyber si trasu a vůz z naší soupravy a zkus si ulovit ideální sedadlo.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="res-from" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Odkud</label>
+                            <input id="res-from" type="text" value="Praha hl.n." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cd-cyan">
+                        </div>
+                        <div>
+                            <label for="res-to" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kam</label>
+                            <input id="res-to" type="text" value="Brno hl.n." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cd-cyan">
+                        </div>
+                    </div>
+
+                    <!-- Quick route presets -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-semibold text-slate-400 self-center">Oblíbené trasy:</span>
+                        <button onclick="setRoute('Praha hl.n.', 'Brno hl.n.')" class="text-xs font-bold bg-slate-100 hover:bg-cd-light text-slate-700 hover:text-cd-blue px-2.5 py-1 rounded-lg transition">Praha – Brno</button>
+                        <button onclick="setRoute('Praha hl.n.', 'Ostrava hl.n.')" class="text-xs font-bold bg-slate-100 hover:bg-cd-light text-slate-700 hover:text-cd-blue px-2.5 py-1 rounded-lg transition">Praha – Ostrava</button>
+                        <button onclick="setRoute('Praha hl.n.', 'Plzeň hl.n.')" class="text-xs font-bold bg-slate-100 hover:bg-cd-light text-slate-700 hover:text-cd-blue px-2.5 py-1 rounded-lg transition">Praha – Plzeň</button>
+                    </div>
+
+                    <div>
+                        <label for="res-car" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Výběr vozu (1–9)</label>
+                        <select id="res-car" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cd-cyan">
+                            <option value="1">Vůz 1 – A (ex-Ame Bautzen) • 1. třída</option>
+                            <option value="2">Vůz 2 – AB (ex-ABme) • 1./2. tř. Tichý oddíl</option>
+                            <option value="3">Vůz 3 – WR (ex-WRme) • Jídelní vůz</option>
+                            <option value="4">Vůz 4 – B (ex-Bme) • 2. tř. Dámský / Dětský</option>
+                            <option value="5" selected>Vůz 5 – B (ex-Bme) • 2. tř. Klasika (koženka)</option>
+                            <option value="6">Vůz 6 – B (ex-Bme) • 2. tř. Klasika</option>
+                            <option value="7">Vůz 7 – Bdt • 2. tř. Velkoprostor</option>
+                            <option value="8">Vůz 8 – BDs • 2. tř. Služební + Kola</option>
+                            <option value="9">Vůz 9 – Bfhpvee 295 (Sysel) • Klima + 230 V</option>
+                        </select>
+                    </div>
+
+                    <button onclick="bookSeat()" class="w-full bg-cd-blue hover:bg-cd-dark text-white font-extrabold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <span>🎫</span> Zarezervovat místo v ComfortJetu z Allegra
+                    </button>
+
+                    <!-- Dynamic Warning / Success Banner -->
+                    <div id="res-warning-box" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+                </div>
+
+                <!-- Digital Ticket Preview -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl shadow-lg border-2 border-dashed border-cd-blue overflow-hidden">
+                        <div class="bg-gradient-to-r from-cd-dark to-cd-blue text-white p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-widest text-sky-200 font-bold">České dráhy* • Allegro Edice</div>
+                                <div class="font-extrabold text-lg leading-tight">ComfortJet z Allegra</div>
+                            </div>
+                            <div id="tk-class-badge" class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded">
+                                2. TŘÍDA
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Odkud</div>
+                                    <div id="tk-from" class="font-extrabold text-slate-800">Praha hl.n.</div>
+                                </div>
+                                <div class="text-cd-cyan font-black text-lg">➝</div>
+                                <div class="text-right">
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Kam</div>
+                                    <div id="tk-to" class="font-extrabold text-slate-800">Brno hl.n.</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-sm">
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Vůz</div>
+                                    <div id="tk-car" class="font-bold text-cd-blue">č. 5 (B)</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Sedadlo</div>
+                                    <div id="tk-seat" class="font-bold text-slate-800">č. 42</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Kód</div>
+                                    <div id="tk-code" class="font-mono font-bold text-slate-700 text-xs">ALG-362</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-cd-bg border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-500">Režim jízdy</div>
+                                    <div id="tk-note" class="text-xs font-semibold text-slate-700">Koženka • Stahovací okna</div>
+                                </div>
+                                <svg class="w-14 h-14 text-slate-900 bg-white p-1 border border-slate-200 rounded shrink-0" viewBox="0 0 29 29" fill="currentColor">
+                                    <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm20-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 22h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zM9 0h2v2H9V0zm4 0h3v2h-3V0zm5 0h2v4h-2V0zM9 4h2v3H9V4zm4 1h2v2h-2V5zm3 3h2v2h-2V8zm4 0h2v4h-2V8zM0 9h2v3H0V9zm3 2h2v2H3v-2zm4-2h3v2H7V9zm4 2h2v3h-2v-3zm5 1h3v2h-3v-2zm8 0h2v3h-2v-3zm-4 3h2v2h-2v-2zm-5 1h2v2h-2v-2zm-6 0h2v3H9v-3zm-4 1h2v2H5v-2zm-5 1h3v2H0v-2zm19 2h3v2h-3v-2zm4 0h3v3h-3v-3zm-9 2h2v3h-2v-3zm-5 1h2v2H9v-2zm15 1h4v2h-4v-2zm-6 2h3v3h-3v-3zm-5 0h2v3h-2v-3zm11 2h2v2h-2v-2zm-8 1h2v2h-2v-2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
+            <div>© 2026 <strong>ComfortJet z Allegra</strong> • Parodická železniční aplikace v duchu ČD</div>
+            <div>362 Eso + 8× Bautzen Honecker + Bfhpvee 295 Sysel. Bez přetvářky, zato s duší.</div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // --- 1. TRAIN CONSIST DATA ---
+        const trainVehicles = [
+            {
+                pos: 'Loko',
+                shortName: '362 Eso',
+                fullType: 'Škoda 362 (69E)',
+                role: 'Hnací vozidlo',
+                cls: '—',
+                seats: '2 místa pro četu',
+                climate: 'Ventilátory v strojovně (100 dB)',
+                bgClass: 'bg-cd-blue border-sky-300',
+                openableWindows: false,
+                widthClass: 'w-36',
+                heightClass: 'h-24',
+                winCount: 2,
+                note: 'Trvalý výkon 3 060 kW (hodinový 3 480 kW). S 520tunovou soupravou dává cca 5,9 kW/t – na rovince u Pardubic dosáhne 140 km/h, do České Třebové jede s důstojným hučením ventilátorů.'
+            },
+            {
+                pos: '1',
+                shortName: 'A',
+                fullType: 'A (ex-Ame Bautzen)',
+                role: '1. třída (Business)',
+                cls: '1. třída',
+                seats: '54 míst (9 kupé × 6)',
+                climate: 'Stahovací okna + záclonky',
+                bgClass: 'bg-amber-600 border-amber-300',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 6,
+                note: 'Zelená nebo vínová koženka, zavařené popelníky a pravý zápach dálničního komfortu z roku 1982. Skvělý výhled na pantograf lokomotivy 362.'
+            },
+            {
+                pos: '2',
+                shortName: 'AB',
+                fullType: 'AB (ex-ABme Bautzen)',
+                role: '1. / 2. třída • Tichý oddíl',
+                cls: '1. a 2. třída',
+                seats: '66 míst',
+                climate: 'Stahovací okna (šepot povolen)',
+                bgClass: 'bg-emerald-800 border-emerald-300',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 6,
+                note: '2. třída označena samolepkou „Tichý oddíl“. Klid spolehlivě zajišťuje masivní zvuk podvozků Görlitz V, který bezpečně přehluší jakýkoliv telefonát.'
+            },
+            {
+                pos: '3',
+                shortName: 'WR',
+                fullType: 'WR (ex-WRme Bautzen)',
+                role: 'Jídelní vůz',
+                cls: 'Restaurace',
+                seats: '42 míst u stolů',
+                climate: 'Pára z hrnce + otevřené okénko',
+                bgClass: 'bg-retro-red border-rose-300',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 5,
+                note: 'Srdce celého vlaku. Žádný poruchový konvektomat – vaří se na propan-butanu, točí se dvanáctka a svíčková má sílu překonat i výhybky v Přerově.'
+            },
+            {
+                pos: '4',
+                shortName: 'B',
+                fullType: 'B (ex-Bme Bautzen)',
+                role: '2. třída • Dámský / Dětský',
+                cls: '2. třída',
+                seats: '80 míst',
+                climate: 'Stahovací okna',
+                bgClass: 'bg-retro-green border-emerald-200',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 6,
+                note: 'Jedno kupé na konci polepeno samolepkami Krtečka = oficiální „Dětské kino“. Televize chybí, ale krávy za oknem jsou v rozlišení 8K.'
+            },
+            {
+                pos: '5',
+                shortName: 'B',
+                fullType: 'B (ex-Bme Bautzen)',
+                role: '2. třída • Klasika',
+                cls: '2. třída',
+                seats: '80 míst',
+                climate: 'Stahovací okna (manuální průvan)',
+                bgClass: 'bg-retro-green border-emerald-200',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 6,
+                note: 'Zdravé jádro soupravy. Nezničitelná koženka, kterou lze v depu umýt wapkou, a věšáky na kabáty, které unesou i lodní kotvu.'
+            },
+            {
+                pos: '6',
+                shortName: 'B',
+                fullType: 'B (ex-Bme Bautzen)',
+                role: '2. třída • Klasika',
+                cls: '2. třída',
+                seats: '80 míst',
+                climate: 'Stahovací okna',
+                bgClass: 'bg-retro-green border-emerald-200',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 6,
+                note: 'Ideální vůz pro ostřílené cestovatele: uprostřed vlaku to nejméně hází a odjídeláku jste přesně tři vozy.'
+            },
+            {
+                pos: '7',
+                shortName: 'Bdt',
+                fullType: 'Bdt (velkoprostor)',
+                role: '2. třída • Hromadné akce',
+                cls: '2. třída',
+                seats: '72 míst',
+                climate: 'Stahovací okna',
+                bgClass: 'bg-emerald-700 border-emerald-200',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 6,
+                note: 'Otevřený prostor pro party, skauty a cestující s krosnami. Vzduchová záchranná brzda vždy na dosah.'
+            },
+            {
+                pos: '8',
+                shortName: 'BDs',
+                fullType: 'BDs (služební + 2. tř.)',
+                role: '2. třída • Kola & zavazadla',
+                cls: '2. třída + Kola',
+                seats: '40 míst + 12 kol',
+                climate: 'Stahovací okna',
+                bgClass: 'bg-slate-600 border-slate-300',
+                openableWindows: true,
+                widthClass: 'w-44',
+                heightClass: 'h-24',
+                winCount: 4,
+                note: 'Služební oddíl průvodčího a legendární prostor pro jízdní kola, kočárky, lyže i basy od piva.'
+            },
+            {
+                pos: '9',
+                shortName: 'Bfhpvee',
+                fullType: 'Bfhpvee 295 (Sysel)',
+                role: 'Řídící vůz • Bezbariérový',
+                cls: '2. třída (VIP)',
+                seats: '68 míst',
+                climate: 'Plná klimatizace + zásuvky 230 V',
+                bgClass: 'bg-gradient-to-r from-cd-blue to-cd-cyan border-sky-200',
+                openableWindows: false,
+                widthClass: 'w-48',
+                heightClass: 'h-24',
+                winCount: 5,
+                note: 'Kosmická loď na konci vlaku! Jediný vůz s automatickou klimatizací, vakuovým WC, nízkopodlažní plošinou a zásuvkami 230 V/USB. O místa se zde bojuje jako o lístky na koncert.'
+            }
+        ];
+
+        let selectedIdx = 0;
+        let windowsOpen = false;
+
+        function renderConsist() {
+            const track = document.getElementById('consist-track');
+            track.innerHTML = trainVehicles.map((v, idx) => {
+                const isActive = idx === selectedIdx;
+                const windowsHtml = Array.from({ length: v.winCount }).map(() => `
+                    <span class="window-pane ${v.openableWindows ? 'openable' : ''} h-5 flex-1 rounded-[2px] border border-slate-700/40 ${v.openableWindows ? 'bg-amber-100/80' : 'bg-sky-200/90'}"></span>
+                `).join('');
+
+                return `
+                    <div onclick="selectVehicle(${idx})" class="car-node ${isActive ? 'active' : ''} ${v.widthClass} ${v.heightClass} ${v.bgClass} border-2 text-white rounded-t-xl rounded-b-sm px-3 py-2 flex flex-col justify-between cursor-pointer relative shrink-0 shadow-md">
+                        <span class="wind-effect text-[10px] font-bold text-sky-200 absolute -top-4 left-2 pointer-events-none">~~~ 💨</span>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-extrabold bg-black/30 px-1.5 py-0.5 rounded">${v.pos === 'Loko' ? 'LOKO' : 'Vůz ' + v.pos}</span>
+                            <span class="text-[10px] font-semibold opacity-90">${v.openableWindows ? '🪟' : '❄️'}</span>
+                        </div>
+                        <div class="font-black text-sm leading-tight truncate">${v.shortName}</div>
+                        <div class="flex gap-1 overflow-hidden h-5 items-start">
+                            ${windowsHtml}
+                        </div>
+                        <!-- Bogies / wheels -->
+                        <div class="absolute -bottom-3 left-3 flex gap-1.5">
+                            <span class="w-3.5 h-3.5 bg-slate-900 border-2 border-slate-400 rounded-full"></span>
+                            <span class="w-3.5 h-3.5 bg-slate-900 border-2 border-slate-400 rounded-full"></span>
+                        </div>
+                        <div class="absolute -bottom-3 right-3 flex gap-1.5">
+                            <span class="w-3.5 h-3.5 bg-slate-900 border-2 border-slate-400 rounded-full"></span>
+                            <span class="w-3.5 h-3.5 bg-slate-900 border-2 border-slate-400 rounded-full"></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderVehicleDetail();
+        }
+
+        function selectVehicle(idx) {
+            selectedIdx = idx;
+            renderConsist();
+        }
+
+        function renderVehicleDetail() {
+            const v = trainVehicles[selectedIdx];
+            const card = document.getElementById('vehicle-detail-card');
+            card.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-cd-blue">${v.pos === 'Loko' ? 'Hnací vozidlo v čele' : v.pos + '. vůz v soupravě'}</span>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900">${v.fullType} – ${v.role}</h3>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ${v.openableWindows ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-sky-100 text-cd-blue border border-sky-200'}">
+                        ${v.openableWindows ? '🪟 Stahovací okna' : '❄️ Moderní / Pevná okna'}
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 text-sm">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3">
+                        <div class="text-[11px] font-bold uppercase text-slate-400">Vozová třída</div>
+                        <div class="font-bold text-slate-800 mt-0.5">${v.cls}</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3">
+                        <div class="text-[11px] font-bold uppercase text-slate-400">Kapacita</div>
+                        <div class="font-bold text-slate-800 mt-0.5">${v.seats}</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3">
+                        <div class="text-[11px] font-bold uppercase text-slate-400">Klimatizace</div>
+                        <div class="font-bold text-slate-800 mt-0.5">${v.climate}</div>
+                    </div>
+                </div>
+                <div class="bg-white border-l-4 border-cd-cyan rounded-r-xl p-4 text-sm text-slate-700 leading-relaxed shadow-sm">
+                    <strong class="text-cd-dark">Technická &amp; provozní poznámka:</strong> ${v.note}
+                </div>
+            `;
+        }
+
+        function toggleWindowsClimate() {
+            windowsOpen = !windowsOpen;
+            const wrapper = document.getElementById('train-diagram-wrapper');
+            const label = document.getElementById('climate-label');
+            const icon = document.getElementById('climate-icon');
+            const btn = document.getElementById('btn-climate-toggle');
+            const status = document.getElementById('climate-status-bar');
+
+            if (windowsOpen) {
+                wrapper.classList.remove('windows-closed');
+                wrapper.classList.add('windows-open');
+                label.textContent = 'Zavřít okna (Sauna režim)';
+                icon.textContent = '🔥';
+                btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition flex items-center justify-center gap-2';
+                status.className = 'mb-4 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-50 border border-sky-200 text-sky-900 flex items-center gap-2';
+                status.innerHTML = '<span>💨</span><span>Aktuální režim: <strong>Všechna okna otevřená (Průvan 100 %)</strong> – ideální pro focení 362 na čele. Držte si klobouky a letenky!</span>';
+            } else {
+                wrapper.classList.remove('windows-open');
+                wrapper.classList.add('windows-closed');
+                label.textContent = 'Otevřít všechna okna (Průvan 100 %)';
+                icon.textContent = '💨';
+                btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition flex items-center justify-center gap-2';
+                status.className = 'mb-4 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900 flex items-center gap-2';
+                status.innerHTML = '<span>🌡️</span><span>Aktuální režim: <strong>Zavřená okna (Sauna režim)</strong> – v kupé je 34 °C, koženka jemně lepí a cestující hledají čtyřhran.</span>';
+            }
+        }
+
+        // --- 2. DINING CAR MENU & CART ---
+        const diningMenu = [
+            { id: 'svickova', name: 'Svíčková na smetaně', desc: 'Hovězí pečeně, 5 houskových knedlíků, brusinkový terč (v ceně výhled na vysočinské louky).', price: 189 },
+            { id: 'gulas', name: 'Guláš z kotlíku', desc: 'Poctivý nádražní hovězí guláš s cibulí a čerstvým chlebem.', price: 159 },
+            { id: 'utopenec', name: 'Utopenec z nádražní kantýny', desc: 'Vyleželý v octě od předminulého jízdního řádu, feferonka a dva krajíce.', price: 79 },
+            { id: 'pivo', name: 'Točená dvanáctka (0,5 l)', desc: 'Správně vychlazená, čepovaná do poctivého skla – pozor na průjezd výhybkou!', price: 58 },
+            { id: 'turek', name: 'Turecká káva do skla', desc: 'Silná, horká, lógr až po okraj. Nenechává nikoho usnout.', price: 42 },
+            { id: 'piknik', name: 'Piknik kondenzované mléko', desc: 'Legendární tubička sladkého štěstí pro malé i velké železničáře.', price: 49 }
+        ];
+
+        let diningCart = {};
+
+        function renderDiningMenu() {
+            const container = document.getElementById('menu-items-container');
+            container.innerHTML = diningMenu.map(item => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-b border-dashed border-retro-border last:border-b-0">
+                    <div>
+                        <div class="font-serif font-bold text-lg text-stone-900 leading-snug">${item.name}</div>
+                        <div class="text-xs text-stone-600 mt-0.5">${item.desc}</div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                        <span class="font-bold text-base text-retro-red whitespace-nowrap">${item.price} Kč</span>
+                        <button onclick="addDiningItem('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-stone-800 hover:bg-retro-red text-white transition">
+                            + Přidat
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addDiningItem(id) {
+            diningCart[id] = (diningCart[id] || 0) + 1;
+            document.getElementById('dining-order-feedback').classList.add('hidden');
+            renderDiningCart();
+        }
+
+        function removeDiningItem(id) {
+            if (!diningCart[id]) return;
+            diningCart[id]--;
+            if (diningCart[id] <= 0) delete diningCart[id];
+            renderDiningCart();
+        }
+
+        function clearDiningCart() {
+            diningCart = {};
+            document.getElementById('dining-order-feedback').classList.add('hidden');
+            renderDiningCart();
+        }
+
+        function renderDiningCart() {
+            const list = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('cart-total-price');
+            const keys = Object.keys(diningCart);
+
+            if (keys.length === 0) {
+                list.innerHTML = '<p class="text-slate-400 italic text-xs">Zatím máš prázdný stůl. Přidej si svíčkovou nebo dvanáctku!</p>';
+                totalEl.textContent = '0 Kč';
+                return;
+            }
+
+            let sum = 0;
+            list.innerHTML = keys.map(id => {
+                const item = diningMenu.find(x => x.id === id);
+                const qty = diningCart[id];
+                const sub = item.price * qty;
+                sum += sub;
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800 truncate">${item.name}</div>
+                            <div class="text-[11px] text-slate-500">${qty}× ${item.price} Kč = <strong>${sub} Kč</strong></div>
+                        </div>
+                        <button onclick="removeDiningItem('${id}')" class="w-6 h-6 rounded bg-slate-200 hover:bg-rose-200 text-slate-700 font-bold text-xs shrink-0">−</button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `${sum} Kč`;
+        }
+
+        function confirmDiningOrder() {
+            const fb = document.getElementById('dining-order-feedback');
+            const keys = Object.keys(diningCart);
+            if (keys.length === 0) {
+                fb.className = 'bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold p-3 rounded-xl text-center';
+                fb.textContent = 'Nejdřív si z lístku něco vyber!';
+                fb.classList.remove('hidden');
+                return;
+            }
+            fb.className = 'bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold p-3 rounded-xl text-center';
+            fb.textContent = '✅ Kuchař na voze WR zapnul hořák! Objednávka bude hotová kolem Ústí nad Orlicí.';
+            fb.classList.remove('hidden');
+        }
+
+        // --- 3. SEAT RESERVATION SIMULATOR ---
+        function setRoute(from, to) {
+            document.getElementById('res-from').value = from;
+            document.getElementById('res-to').value = to;
+        }
+
+        function bookSeat() {
+            const from = document.getElementById('res-from').value.trim() || 'Praha hl.n.';
+            const to = document.getElementById('res-to').value.trim() || 'Brno hl.n.';
+            const carNum = parseInt(document.getElementById('res-car').value, 10);
+            const carObj = trainVehicles[carNum]; // index 1..9 matches car numbers
+            const seatNum = Math.floor(Math.random() * 64) + 1;
+            const code = 'ALG-' + Math.floor(100 + Math.random() * 899);
+
+            const warningBox = document.getElementById('res-warning-box');
+            const badge = document.getElementById('tk-class-badge');
+
+            if (carNum === 9) {
+                warningBox.className = 'rounded-xl p-4 text-sm font-medium border bg-amber-50 border-amber-300 text-amber-900';
+                warningBox.innerHTML = '⚡ <strong>Mimořádný zájem o vůz č. 9 (Bfhpvee 295 Sysel)!</strong> Právě jsi ukořistil jedno z posledních míst v jediném klimatizovaném voze se zásuvkami 230 V a vakuovým WC. Doporučujeme nástup 20 minut před odjezdem!';
+            } else if (carNum === 3) {
+                warningBox.className = 'rounded-xl p-4 text-sm font-medium border bg-rose-50 border-rose-200 text-rose-900';
+                warningBox.innerHTML = '🍺 <strong>Rezervace ve voze WR (Jídelák):</strong> Místo u okna rezervováno! Podmínkou je objednat si alespoň jednu svíčkovou nebo dvě točené dvanáctky.';
+            } else {
+                warningBox.className = 'rounded-xl p-4 text-sm font-medium border bg-emerald-50 border-emerald-200 text-emerald-900';
+                warningBox.innerHTML = `✅ <strong>Místo úspěšně rezervováno!</strong> Čeká tě poctivá jízda ve voze č. ${carNum} (${carObj.shortName}). Nezapomeň si přibalit dobrou náladu a případně vějíř.`;
+            }
+            warningBox.classList.remove('hidden');
+
+            document.getElementById('tk-from').textContent = from;
+            document.getElementById('tk-to').textContent = to;
+            document.getElementById('tk-car').textContent = `č. ${carNum} (${carObj.shortName})`;
+            document.getElementById('tk-seat').textContent = `č. ${seatNum}`;
+            document.getElementById('tk-code').textContent = code;
+            document.getElementById('tk-note').textContent = carNum === 9 ? '❄️ Klimatizace • 230 V • Vakuové WC' : '🪟 Stahovací okna • Retro klasika';
+
+            if (carNum === 1) {
+                badge.textContent = '1. TŘÍDA';
+                badge.className = 'bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded';
+            } else if (carNum === 9) {
+                badge.textContent = 'SYSEL VIP';
+                badge.className = 'bg-sky-300 text-cd-dark text-xs font-black px-2.5 py-1 rounded';
+            } else {
+                badge.textContent = '2. TŘÍDA';
+                badge.className = 'bg-white text-cd-blue text-xs font-black px-2.5 py-1 rounded';
+            }
+        }
+
+        // --- INIT ---
+        window.onload = function() {
+            renderConsist();
+            renderDiningMenu();
+            renderDiningCart();
+        };
+    </script>
+</body>
+</html>
